@@ -1,0 +1,40 @@
+Sequence:
+-> uv venv --python=3.11.13
+
+-> 
+
+-> .venv\Scripts\activate
+
+-> uv init
+python --version
+
+-> uv pip install -r requirements.txt (to install dependencies)
+-> uv pip freeze > requirements.txt (to extract)
+
+python -m ipykernel install --user --name="any_name" --display-name="Python"
+
+
+
+
+-> uv run python -m ipykernel install --user --name="any_name" --display-name="Python (any_name)"
+-> uv run jupyter kernelspec list
+Ctrl+Shift+P:
+Developer: Reload Window
+Python: Select Intrpeter (select the python which mentioned in the first command)
+
+create .ipynb:
+In Jupyter file: select Jupyter Kernel -> the kernel which we created above.
+Developer: Reload Window
+
+-> uv sync
+
+----------------------------------------------
+Cleanup:
+
+#To leave and delete venv
+-> deactivate
+-> rmdir /s /q .venv
+
+#To delete the jupyter kernelspec
+-> jupyter kernelspec uninstall <kernel_name>
+Read less
